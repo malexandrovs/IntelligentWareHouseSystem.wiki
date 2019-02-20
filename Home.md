@@ -12,7 +12,7 @@ State is class that implements the singelton pattern. In order to use the method
 ### public static State getInstance()
 Complains if you have not initialized a warehouse before. That must be done via getInstance(warehouse). Returns a state on which you can operate.
 
-Example:
+**Example:**
 `State state = State.getInstance(warehouse);`
 
 ### public static State getInstance(HashMap<Integer, ArrayList<String>> warehouse)
@@ -24,12 +24,12 @@ Can be used in order to update the Warehouse or setting a new one. You do not ne
 ### public static int evaluate(int[] state)
 Returns an int that expresses the value of the given state. The higher the returned value, the better is the state. The given state represents all used PSUs in this state in order to fulfill some order. The more often a PSU is used the more often it will occur in the state. When an element cannot be found, then this will be represented by a -1 in the state. The evaluate() returns -1 in this case, since a state which cannot fulfill the order is invalid. Consequently, a state that returns -1 should not be considered. Returns -2 for other problems.
 
-Example: `int evaluationResult = state.evaluate(someState);`
+**Example:** `int evaluationResult = state.evaluate(someState);`
 
 ### public ArrayList<int[]> createNeighbours(int[] currentState)
-Returns an arraylist which contains all neighbours of the given state. The neighbours are again states on which you can operate. It searches the warehouse in the following way: moving constantly downwards, does not consider previous PSUs. All neighbours differ from the given currentState only in one position. This changed position expresses the next PSU in which the element of the ordered element (at this position) was found. -1 expresses that element could not be found after the current PSU.
+Returns an arraylist which contains all neighbours of the given state. The neighbours are again states on which you can operate. It searches the warehouse in the following way: moving constantly downwards, does not consider previous PSUs. All neighbours differ from the given currentState only in one position. This changed position expresses the next PSU in which the element of the ordered element (at this position) was found. -1 expresses that element could not be found after the current PSU. Complains if there is no order found (must be given beforehand!).
 
-Example:
+**Example:**
 
 currentState <- {5, 3, 16}
 
@@ -47,7 +47,17 @@ n2 <- {5, -1, 16}
 
 n3 <- {5, 3, 27}
 
- 
+### public int[] createInitialState(String[] order)
+Returns a combination of PSUs wherer the ordered items were first found. We start the search at the first PSU and go always downwards. If the item cannot be found in any PSU, this will be declared with a -1.
+
+**Example:**
+
+`String[] order = new String[]{"itemA", "itemB", "itemC"};`
+
+`int[] initialState = state.createInitialState(order);`
+
+The variable initialState could be {5, -1, 16}. That means that itemA was found in PSU 5 (or line 5), itemB was not found at all and itemC was found in PSU 16. Attention, this would not be a valid state, since it hold at least one -1.
+
 # View
 
 # Controller
