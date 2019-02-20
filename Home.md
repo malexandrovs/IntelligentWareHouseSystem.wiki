@@ -18,8 +18,12 @@ Example:
 ### public static State getInstance(HashMap<Integer, ArrayList<String>> warehouse)
 Must be called at least one time before using getInstance(). Initializes the state, calls the private constructor and creates the one and only State Instance, if it does not exist yet. Do not use this method in order to set a new warehouse! You will get the State Instance with the old warehouse! Use updateWarehouse(warehouse) instead. 
 
+### public void updateWarehouse(HashMap<Integer, ArrayList<String>> warehouse)
+Can be used in order to update the Warehouse or setting a new one. You do not need to get the Instance of State again. You can just go on without any constrains after calling updateWarehouse(warehouse).
 
-
+### public static int evaluate(int[] state)
+Returns an int that expresses the value of the given state. The higher the returned value, the better is the state. The given state represents all used PSUs in this state in order to fulfill some order. The more often a PSU is used the more often it will occur in the state. When an element cannot be found, then this will be represented by a -1 in the state. The evaluate() returns -1 in this case, since a state which cannot fulfill the order is invalid. Consequently, a state that returns -1 should not be considered.
+ 
 # View
 
 # Controller
