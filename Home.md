@@ -13,6 +13,7 @@ State is class that implements the singelton pattern. In order to use the method
 Complains if you have not initialized a warehouse before. That must be done via getInstance(warehouse). Returns a state on which you can operate.
 
 **Example:**
+
 `State state = State.getInstance(warehouse);`
 
 ### public static State getInstance(HashMap<Integer, ArrayList<String>> warehouse)
@@ -25,6 +26,7 @@ Can be used in order to update the Warehouse or setting a new one. You do not ne
 Returns an int that expresses the value of the given state. The higher the returned value, the better is the state. The given state represents all used PSUs in this state in order to fulfill some order. The more often a PSU is used the more often it will occur in the state. When an element cannot be found, then this will be represented by a -1 in the state. The evaluate() returns -1 in this case, since a state which cannot fulfill the order is invalid. Consequently, a state that returns -1 should not be considered. Returns -2 for other problems.
 
 **Example:** 
+
 `int[] someState = {1, 2, 3, 4};`
 
 `int evaluationResult = state.evaluate(someState);`
