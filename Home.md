@@ -26,6 +26,7 @@ Returns an int that expresses the value of the given state. The higher the retur
 
 **Example:** 
 `int[] someState = {1, 2, 3, 4};`
+
 `int evaluationResult = state.evaluate(someState);`
 
 ### public ArrayList<int[]> createNeighbours(int[] currentState)
@@ -33,9 +34,9 @@ Returns an arraylist which contains all neighbours of the given state. The neigh
 
 **Example:**
 
-currentState <- {5, 3, 16}
+`int[] currentState = {5, 3, 16};`
 
-order <- ["itemA", "itemB, "itemC"]
+`String[] order = {"itemA", "itemB, "itemC"};`
 
 That means that itemA was found in PSU 5, itemB in PSU 3 and itemC in PSU 16. This is the current State.
 
