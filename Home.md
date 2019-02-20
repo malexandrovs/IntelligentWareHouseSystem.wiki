@@ -16,10 +16,10 @@ Complains if you have not initialized a warehouse before. That must be done via 
 `State state = State.getInstance(warehouse);`
 
 ### public static State getInstance(HashMap<Integer, ArrayList<String>> warehouse)
-Must be called at least one time before using getInstance(). Initializes the state, calls the private constructor and creates the one and only State Instance, if it does not exist yet. Do not use this method in order to set a new warehouse! You will get the State Instance with the old warehouse! Use updateWarehouse(warehouse) instead. 
+Must be called at least one time before using getInstance(). Initializes the state, calls the private constructor and creates the one and only State Instance, if it does not exist yet. Do not use this method in order to set a new warehouse! You will get the State Instance with the old warehouse! Use updateWarehouse(warehouse) instead. The warehouse must consist of a HashMap with Integer as keys and an ArrayList with Strings as values. It is very important that keys start from the Integer 0 (!!!) and that they do not skip any natural number until they have reached the end of the key-value pairs.
 
 ### public void updateWarehouse(HashMap<Integer, ArrayList<String>> warehouse)
-Can be used in order to update the Warehouse or setting a new one. You do not need to get the Instance of State again. You can just go on without any constrains after calling updateWarehouse(warehouse).
+Can be used in order to update the Warehouse or setting a new one. You do not need to get the Instance of State again. You can just go on without any constrains after calling updateWarehouse(warehouse). The warehouse must consist of a HashMap with Integer as keys and an ArrayList with Strings as values. It is very important that keys start from the Integer 0 (!!!) and that they do not skip any natural number until they have reached the end of the key-value pairs.
 
 ### public static int evaluate(int[] state)
 Returns an int that expresses the value of the given state. The higher the returned value, the better is the state. The given state represents all used PSUs in this state in order to fulfill some order. The more often a PSU is used the more often it will occur in the state. When an element cannot be found, then this will be represented by a -1 in the state. The evaluate() returns -1 in this case, since a state which cannot fulfill the order is invalid. Consequently, a state that returns -1 should not be considered. Returns -2 for other problems.
@@ -57,6 +57,19 @@ Returns a combination of PSUs wherer the ordered items were first found. We star
 `int[] initialState = state.createInitialState(order);`
 
 The variable initialState could be {5, -1, 16}. That means that itemA was found in PSU 5 (or line 5), itemB was not found at all and itemC was found in PSU 16. Attention, this would not be a valid state, since it hold at least one -1.
+
+### public void setOrder(String[] newOrder)
+A method for changing the order. Consider that changed orders mean different states and results.
+
+### public String[] getOrder()
+A method in order to check which order is currently set and worked on.
+
+### public int optimum()
+Returns the maximum value a state can reach via the evaluate() function. A search algorithm might want to terminate its search if it has reached the optimum. When calling this function an order must have been set before (via setOrder or generateInitialState).
+
+### public boolean stateValid(int[] state)
+Returns false if given state is not valid (contains at least one -1). Returns true if given state is valid.
+
 
 # View
 
