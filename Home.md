@@ -6,18 +6,22 @@ In the following sections you can find descriptions about how to use our classes
 
 ## WarehouseModel
 
-## State
-State is class that implements the singelton pattern. In order to use the methods of State you must first get the Instance of State. You cannot call the constructor of State, since it is private. You can get the Instance via the method getInstance() or getInstance(HashMap<Integer, ArrayList<String>> warehouse).
+## StateHandler
+StateHandler is class that implements the singelton pattern. In order to use the methods of State you must first get the Instance of State. You cannot call the constructor of State, since it is private. You can get the Instance via the method getInstance() or getInstance(HashMap<String, ArrayList<Integer>> warehouse).
 
-### public static State getInstance()
+### public static StateHandler getInstance()
 Complains if you have not initialized a warehouse before. That must be done via getInstance(warehouse). Returns a state on which you can operate.
 
 **Example:**
 
-`State state = State.getInstance(warehouse);`
+`StateHandler state = StateHandler.getInstance(warehouse);`
 
-### public static State getInstance(HashMap<Integer, ArrayList<String>> warehouse)
-Must be called at least one time before using getInstance(). Initializes the state, calls the private constructor and creates the one and only State Instance, if it does not exist yet. Do not use this method in order to set a new warehouse! You will get the State Instance with the old warehouse! Use updateWarehouse(warehouse) instead. The warehouse must consist of a HashMap with Integer as keys and an ArrayList with Strings as values. It is very important that keys start from the Integer 0 (!!!) and that they do not skip any natural number until they have reached the end of the key-value pairs.
+### public static StateHandler getInstance(HashMap<String, ArrayList<SInteger>> warehouse)
+Must be called at least one time before using getInstance(). Initializes the StateHandler. Use updateWarehouse when you want to change the warehouse.
+
+The warehouse must consist of a HashMap with String as keys and an ArrayList<Integer> as values. Do not use empty Strings.
+
+It is very important that keys start from the Integer 0 (!!!) and that they do not skip any natural number until they have reached the end of the key-value pairs.
 
 ### public void updateWarehouse(HashMap<Integer, ArrayList<String>> warehouse)
 Can be used in order to update the Warehouse or setting a new one. You do not need to get the Instance of State again. You can just go on without any constrains after calling updateWarehouse(warehouse). The warehouse must consist of a HashMap with Integer as keys and an ArrayList with Strings as values. It is very important that keys start from the Integer 0 (!!!) and that they do not skip any natural number until they have reached the end of the key-value pairs.
