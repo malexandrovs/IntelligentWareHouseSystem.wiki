@@ -86,6 +86,9 @@ Returns the maximum value a state can reach via the evaluate() function. A searc
 ### public boolean stateValid(int[] state)
 Returns false if given state is not valid (contains at least one -1). Returns true if given state is valid.
 
+###public int numOfUsedPSUs(int[] state)
+Returns the number of used PSUs of a given state. Does not work if state is not valid.
+
 
 # View
 
