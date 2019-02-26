@@ -19,9 +19,7 @@ Complains if you have not initialized a warehouse before. That must be done via 
 ### public static StateHandler getInstance(HashMap<String, ArrayList<SInteger>> warehouse)
 Must be called at least one time before using getInstance(). Initializes the StateHandler. Use updateWarehouse when you want to change the warehouse.
 
-The warehouse must consist of a HashMap with String as keys and an ArrayList<Integer> as values. Do not use empty Strings.
-
-It is very important that keys start from the Integer 0 (!!!) and that they do not skip any natural number until they have reached the end of the key-value pairs.
+The warehouse must consist of a HashMap with String as keys (Item) and an ArrayList<Integer> as values (PSUs containing the item). Do not use empty Strings. Strings must be unique identifiers for the items. Do not skip indices of the ArrayList. Start with index 0.
 
 ### public void updateWarehouse(HashMap<Integer, ArrayList<String>> warehouse)
 Can be used in order to update the Warehouse or setting a new one. You do not need to get the Instance of State again. You can just go on without any constrains after calling updateWarehouse(warehouse). The warehouse must consist of a HashMap with Integer as keys and an ArrayList with Strings as values. It is very important that keys start from the Integer 0 (!!!) and that they do not skip any natural number until they have reached the end of the key-value pairs.
